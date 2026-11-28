@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { profile } from "@/data/profile";
-import { Geist, Geist_Mono, Anton, Dancing_Script, Noto_Sans, Playfair_Display } from "next/font/google";
+import {
+  Geist,
+  Geist_Mono,
+  Anton,
+  Dancing_Script,
+  Noto_Sans,
+  Playfair_Display,
+} from "next/font/google";
 import { cn } from "@/lib/utils";
 
-const playfairDisplayHeading = Playfair_Display({subsets:['latin'],variable:'--font-heading'});
+const playfairDisplayHeading = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-heading",
+});
 
-const notoSans = Noto_Sans({subsets:['latin'],variable:'--font-sans'});
+const notoSans = Noto_Sans({ subsets: ["latin"], variable: "--font-sans" });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,13 +30,13 @@ const geistMono = Geist_Mono({
 
 const anton = Anton({
   variable: "--font-anton",
-  subsets: ['latin'],
-  weight: "400"
+  subsets: ["latin"],
+  weight: "400",
 });
 
 const dancing = Dancing_Script({
   variable: "--font-dancing",
-  subsets: ['latin'],
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -43,14 +51,19 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={cn("font-sans", notoSans.variable, playfairDisplayHeading.variable)}>
+    <html
+      lang="id"
+      className={cn(
+        "font-sans",
+        notoSans.variable,
+        playfairDisplayHeading.variable,
+      )}
+    >
       <body
         id="top"
         className={`${geistSans.variable} ${geistMono.variable} ${anton.variable} ${dancing.variable} flex min-h-svh flex-col antialiased`}
       >
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        {children}
       </body>
     </html>
   );
