@@ -1,9 +1,10 @@
 import { Suspense } from "react";
 import { verifySession } from "@/lib/auth/dal";
+import { AdminShell } from "@/components/admin/AdminShell";
 
 async function AuthGate({ children }: { children: React.ReactNode }) {
   await verifySession();
-  return <>{children}</>;
+  return <AdminShell>{children}</AdminShell>;
 }
 
 export default function DashboardLayout({
@@ -12,7 +13,7 @@ export default function DashboardLayout({
   return (
     <Suspense
       fallback={
-        <div className="grid min-h-svh place-items-center bg-neutral-950 text-sm text-white/60">
+        <div className="grid min-h-svh place-items-center bg-neutral-200 text-sm text-neutral-500">
           Memuat…
         </div>
       }
